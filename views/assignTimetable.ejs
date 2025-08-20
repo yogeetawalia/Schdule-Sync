@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Timetable</title>
+
+  <link rel="stylesheet" href="/css/assignTimetable.css">
+</head>
+<body>
+
+  <form class="card" action="/assign-timetable" method="POST">
+    <h2>Add Time Table Details</h2>
+
+    <input type="hidden" name="teacherId" value="<%= teacher._id %>">
+
+    <label for="day">Day</label>
+    <select name="day" id="day" required>
+      <% ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'].forEach(day => { %>
+        <option value="<%= day %>"><%= day %></option>
+      <% }) %>
+    </select>
+
+    <label for="lecture">Lecture Number</label>
+    <select name="lecture" id="lecture" required>
+      <% for (let i = 1; i <= 8; i++) { %>
+        <option value="Period <%= i %>">Lecture <%= i %></option>
+      <% } %>
+    </select>
+
+    <label for="subject">Subject Name</label>
+    <input type="text" id="subject" name="subject" required>
+
+    <div class="time-row">
+      <div>
+        <label for="startTime">Start Time</label>
+        <input type="time" id="startTime" name="startTime" required>
+      </div>
+      <div>
+        <label for="endTime">End Time</label>
+        <input type="time" id="endTime" name="endTime" required>
+      </div>
+    </div>
+
+    <label for="room">Room Number</label>
+    <input type="text" id="room" name="room" required>
+
+    <div class="buttons">
+      <button type="button" class="btn btn-cancel" onclick="window.history.back()">Cancel</button>
+      <button type="submit" class="btn btn-save">Save</button>
+    </div>
+  </form>
+
+</body>
+</html>
